@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Admin Panel</title>
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --dark:#0f172a; --accent:#2563eb; --text:#111827; --muted:#64748b; --border:#e2e8f0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); padding-bottom:60px; }
+    header { background:var(--dark); color:#fff; padding:13px 16px; display:flex; justify-content:space-between; align-items:center; }
+    header a { color:#fff; text-decoration:none; font-size:0.85rem; }
+    .container { max-width:720px; margin:0 auto; padding:14px; display:flex; flex-direction:column; gap:14px; }
+    .card { background:var(--card); border-radius:12px; padding:16px; border:1px solid var(--border); }
+    h2 { font-size:1.05rem; margin-bottom:10px; color:var(--dark); }
+    label { display:block; font-size:0.73rem; font-weight:700; margin:7px 0 3px; }
+    input, select, textarea { width:100%; padding:9px; border:1px solid var(--border); border-radius:8px; font-size:0.84rem; background:#fff; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .btn { background:var(--accent); color:#fff; border:none; padding:10px 14px; border-radius:20px; font-weight:700; font-size:0.84rem; cursor:pointer; margin-top:10px; }
+    .btn.sm { padding:5px 10px; font-size:0.74rem; margin-top:0; }
+    .btn.red { background:#dc2626; }
+    .tabs { display:flex; gap:6px; margin-bottom:8px; }
+    .tab { flex:1; padding:9px; border:1px solid var(--border); background:#fff; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.78rem; }
+    .tab.active { background:var(--dark); color:#fff; border-color:var(--dark); }
+    .row-item { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid var(--border); font-size:0.82rem; }
+    .row-item:last-child { border-bottom:none; }
+    .msg { font-size:0.8rem; color:#991b1b; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">← Portfolio</a>
+    <strong>Admin Panel</strong>
+    <span></span>
+  </header>
+  <div class="container" id="app"></div>
+
+  <script>
+    let creds = { email: '', password: '' };
+    let tab = 'leads';
+    let leads = [], projects = [], testimonials = [];
+
+    function headers() {
+      return {
+        'Content-Type': 'application/json',
+        'X-Admin-Email': creds.email,
+        'X-Admin-Password': creds.password
+      };
+    }
+
+    async function loginAdmin() {
+      creds.email = document.getElementById('admEmail').value.trim();
+      creds.password = document.getElementById('admPass').value;
+      const res = await fetch('/api/admin/leads', { headers: headers() });
+      if (!res.ok) {
+        document.getElementById('loginMsg').textContent = 'Invalid admin email or password';
+        return;
+      }
+      await loadAdmin();
+    }
+
+    async function loadAdmin() {
+      const [lRes, pRes, tRes] = await Promise.all([
+        fetch('/api/admin/leads', { headers: headers() }),
+        fetch('/api/projects'),
+        fetch('/api/testimonials')
+      ]);
+      leads = await lRes.json();
+      projects = await pRes.json();
+      testimonials = await tRes.json();
+      render();
+    }
+
+    function setTab(t) { tab = t; render(); }
+
+    async function addProject() {
+      const payload = {
+        title: document.getElementById('pTitle').value.trim(),
+        category: document.getElementById('pCat').value.trim(),
+        description: document.getElementById('pDesc').value.trim(),
+        demo_url: document.getElementById('pUrl').value.trim(),
+        image_url: document.getElementById('pImg').value.trim(),
+        tech: document.getElementById('pTech').value.trim(),
+        is_featured: document.getElementById('pFeat').checked
+      };
+      const res = await fetch('/api/admin/projects', { method: 'POST', headers: headers(), body: JSON.stringify(payload) });
+      if (res.ok) await loadAdmin(); else alert('Failed');
+    }
+
+    async function deleteProject(id) {
+      if (!confirm('Delete project?')) return;
+      await fetch(`/api/admin/projects/${id}`, { method: 'DELETE', headers: headers() });
+      await loadAdmin();
+    }
+
+    async function addTestimonial() {
+      const payload = {
+        client_name: document.getElementById('tName').value.trim(),
+        role: document.getElementById('tRole').value.trim(),
+        quote: document.getElementById('tQuote').value.trim(),
+        rating: Number(document.getElementById('tRating').value || 5)
+      };
+      const res = await fetch('/api/admin/testimonials', { method: 'POST', headers: headers(), body: JSON.stringify(payload) });
+      if (res.ok) await loadAdmin(); else alert('Failed');
+    }
+
+    async function deleteTestimonial(id) {
+      if (!confirm('Delete testimonial?')) return;
+      await fetch(`/api/admin/testimonials/${id}`, { method: 'DELETE', headers: headers() });
+      await loadAdmin();
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      if (!creds.email || !creds.password) {
+        app.innerHTML = `
+          <div class="card">
+            <h2>Admin Login</h2>
+            <label>Email</label><input id="admEmail" value="zedpowerinternet@gmail.com">
+            <label>Password</label><input id="admPass" type="password" placeholder="admin123">
+            <button class="btn" onclick="loginAdmin()">Login</button>
+            <div id="loginMsg" class="msg"></div>
+          </div>`;
+        return;
+      }
+
+      app.innerHTML = `
+        <div class="tabs">
+          <button class="tab ${tab === 'leads' ? 'active' : ''}" onclick="setTab('leads')">Leads (${leads.length})</button>
+          <button class="tab ${tab === 'projects' ? 'active' : ''}" onclick="setTab('projects')">Projects (${projects.length})</button>
+          <button class="tab ${tab === 'testimonials' ? 'active' : ''}" onclick="setTab('testimonials')">Reviews (${testimonials.length})</button>
+        </div>
+
+        ${tab === 'leads' ? `
+          <div class="card">
+            <h2>Client Inquiries & Leads</h2>
+            ${leads.length ? leads.map(l => `
+              <div class="row-item">
+                <div>
+                  <strong>${l.name}</strong> (${l.phone})<br>
+                  <span style="color:#64748b;">${l.business_type || 'General'} · Budget: ${l.budget || 'TBD'}${l.email ? ' · ' + l.email : ''}<br>${l.message}</span>
+                </div>
+              </div>`).join('') : '<p style="color:#777;">No client leads yet.</p>'}
+          </div>
+        ` : ''}
+
+        ${tab === 'projects' ? `
+          <div class="card">
+            <h2>Add Portfolio Project</h2>
+            <label>Title</label><input id="pTitle">
+            <div class="row">
+              <div><label>Category</label><input id="pCat" placeholder="E-Commerce / School..."></div>
+              <div><label>Tech</label><input id="pTech" placeholder="Node.js, Turso"></div>
+            </div>
+            <label>Description</label><textarea id="pDesc" rows="2"></textarea>
+            <label>Live Demo URL</label><input id="pUrl" placeholder="https://...">
+            <label>Image URL</label><input id="pImg" placeholder="https://...">
+            <label style="display:flex;align-items:center;gap:6px;margin-top:8px;"><input type="checkbox" id="pFeat" style="width:auto;"> Featured</label>
+            <button class="btn" onclick="addProject()">Add Project</button>
+          </div>
+          <div class="card">
+            <h2>Existing Projects</h2>
+            ${projects.map(p => `
+              <div class="row-item">
+                <div><strong>${p.title}</strong><br><span style="color:#64748b;">${p.category}</span></div>
+                <button class="btn red sm" onclick="deleteProject(${p.id})">Del</button>
+              </div>`).join('')}
+          </div>
+        ` : ''}
+
+        ${tab === 'testimonials' ? `
+          <div class="card">
+            <h2>Add Client Testimonial</h2>
+            <label>Client Name</label><input id="tName">
+            <label>Role / Business</label><input id="tRole" placeholder="Business Owner, Kampala">
+            <label>Quote</label><textarea id="tQuote" rows="2"></textarea>
+            <label>Rating (1–5)</label><input id="tRating" type="number" value="5" min="1" max="5">
+            <button class="btn" onclick="addTestimonial()">Add Testimonial</button>
+          </div>
+          <div class="card">
+            <h2>Existing Testimonials</h2>
+            ${testimonials.map(t => `
+              <div class="row-item">
+                <div><strong>${t.client_name}</strong> (${t.role})<br><span style="color:#64748b;">"${t.quote}"</span></div>
+                <button class="btn red sm" onclick="deleteTestimonial(${t.id})">Del</button>
+              </div>`).join('')}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>

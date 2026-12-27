@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZedPower Web Studio – Professional Websites for Uganda</title>
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --dark:#0f172a; --accent:#2563eb; --accent2:#1d4ed8; --green:#16a34a; --text:#111827; --muted:#64748b; --border:#e2e8f0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding-bottom:70px; }
+    header { background:#fff; border-bottom:1px solid var(--border); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:20; }
+    .brand { font-weight:900; font-size:1.1rem; color:var(--dark); }
+    .brand span { color:var(--accent); }
+    .head-links { display:flex; gap:10px; font-size:0.78rem; }
+    .head-links a { text-decoration:none; color:var(--dark); font-weight:700; }
+    .hero { background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; padding:30px 16px; text-align:center; }
+    .badge-top { display:inline-block; background:rgba(255,255,255,0.15); padding:4px 12px; border-radius:16px; font-size:0.74rem; font-weight:700; margin-bottom:10px; }
+    .hero h1 { font-size:1.5rem; line-height:1.25; margin-bottom:10px; }
+    .hero p { font-size:0.88rem; color:#cbd5e1; margin-bottom:16px; max-width:520px; margin-left:auto; margin-right:auto; }
+    .hero-btns { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+    .btn-wa { background:#25D366; color:#fff; text-decoration:none; padding:11px 18px; border-radius:24px; font-weight:800; font-size:0.88rem; }
+    .btn-sec { background:#fff; color:var(--dark); text-decoration:none; padding:11px 18px; border-radius:24px; font-weight:800; font-size:0.88rem; }
+    .container { max-width:760px; margin:0 auto; padding:16px; }
+    h2 { font-size:1.15rem; margin:20px 0 10px; color:var(--dark); }
+    .sub { font-size:0.85rem; color:var(--muted); margin-bottom:12px; }
+    .stats-strip { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin:14px 0; }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:10px; padding:12px; text-align:center; }
+    .stat strong { display:block; font-size:1.15rem; color:var(--accent); }
+    .stat span { font-size:0.7rem; color:var(--muted); font-weight:700; text-transform:uppercase; }
+    .project-card { background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden; margin-bottom:16px; box-shadow:0 1px 3px rgba(0,0,0,0.04); }
+    .project-card img { width:100%; height:175px; object-fit:cover; display:block; }
+    .proj-body { padding:14px; }
+    .proj-cat { font-size:0.7rem; font-weight:800; color:var(--accent); text-transform:uppercase; }
+    .proj-title { font-size:1.05rem; font-weight:900; margin:3px 0 6px; }
+    .proj-desc { font-size:0.82rem; color:#475569; margin-bottom:8px; line-height:1.45; }
+    .proj-tech { font-size:0.72rem; color:var(--muted); margin-bottom:10px; }
+    .proj-btns { display:flex; gap:8px; }
+    .btn-demo { flex:1; text-align:center; background:var(--accent); color:#fff; text-decoration:none; padding:10px; border-radius:20px; font-weight:800; font-size:0.82rem; }
+    .btn-inquire { flex:1; text-align:center; background:#f1f5f9; color:var(--dark); text-decoration:none; padding:10px; border-radius:20px; font-weight:800; font-size:0.82rem; }
+    .service-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .service-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px; }
+    .service-card .icon { font-size:1.4rem; margin-bottom:4px; }
+    .service-card h4 { font-size:0.88rem; margin-bottom:4px; }
+    .service-card p { font-size:0.76rem; color:#475569; }
+    .price-card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:12px; }
+    .price-card .pkg { font-weight:800; font-size:0.95rem; }
+    .price-card .amt { font-size:1.25rem; font-weight:900; color:var(--accent); margin:4px 0 8px; }
+    .price-card p { font-size:0.82rem; color:#475569; }
+    .test-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:10px; }
+    .stars { color:#f59e0b; font-size:0.9rem; margin-bottom:4px; }
+    .quote { font-size:0.84rem; font-style:italic; color:#334155; margin-bottom:6px; }
+    .author { font-size:0.75rem; font-weight:800; color:var(--dark); }
+    .lead-box { background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .lead-box input, .lead-box select, .lead-box textarea { width:100%; padding:10px; border:1px solid var(--border); border-radius:8px; font-size:0.86rem; margin-bottom:8px; background:#fff; }
+    .btn-submit { width:100%; background:var(--accent); color:#fff; border:none; padding:12px; border-radius:24px; font-weight:800; font-size:0.92rem; cursor:pointer; }
+    .btn-wa2 { width:100%; background:#25D366; color:#fff; border:none; padding:12px; border-radius:24px; font-weight:800; font-size:0.92rem; cursor:pointer; margin-top:8px; }
+    .bottom-nav { position:fixed; bottom:0; left:0; right:0; background:var(--dark); color:#fff; display:flex; justify-content:space-around; padding:8px 0; z-index:20; }
+    .nav-item { color:#cbd5e1; text-decoration:none; font-size:0.68rem; display:flex; flex-direction:column; align-items:center; gap:2px; }
+    .nav-item.active { color:#fff; }
+    .nav-item span { font-size:1.05rem; }
+    footer { background:var(--dark); color:#94a3b8; text-align:center; padding:24px 16px 80px; font-size:0.78rem; margin-top:24px; }
+    footer a { color:#fff; text-decoration:none; margin:0 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">ZedPower <span>Web Studio</span></div>
+    <div class="head-links">
+      <a href="#projects">Work</a>
+      <a href="#pricing">Pricing</a>
+      <a href="/admin.html">Admin</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="badge-top">🇺🇬 Built in Uganda · Mobile-First · Delivered Fast</div>
+    <h1>I Build Professional Websites for Ugandan Businesses</h1>
+    <p>Online shops, car dealer portals, school portals, NGO sites, news blogs & business landing pages — with Admin panels, WhatsApp & Mobile Money integration.</p>
+    <div class="hero-btns">
+      <a class="btn-wa" href="https://wa.me/256769634226?text=Hello%2C%20I%20need%20a%20professional%20website%20for%20my%20business." target="_blank">💬 Chat on WhatsApp</a>
+      <a class="btn-sec" href="#projects">View Live Demos</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stats-strip">
+      <div class="stat"><strong>6+</strong><span>Live Demos</span></div>
+      <div class="stat"><strong>24h</strong><span>Fast Replies</span></div>
+      <div class="stat"><strong>100%</strong><span>Mobile-Ready</span></div>
+    </div>
+
+    <h2 id="projects">Live Portfolio — Tap Any Demo</h2>
+    <p class="sub">Every site below is fully functional, hosted live, and has an Admin panel.</p>
+    <div id="projectsList">Loading live demos...</div>
+
+    <h2>What I Build</h2>
+    <div class="service-grid" id="servicesGrid">Loading services...</div>
+
+    <h2>Why Work With Me</h2>
+    <div class="price-card">
+      <p>✅ <strong>Mobile-first design</strong> — looks great on every phone.<br>
+      ✅ <strong>WhatsApp & Mobile Money ready</strong> — customers can order and pay easily.<br>
+      ✅ <strong>Admin Panel included</strong> — you update products, cars, fees, or news yourself.<br>
+      ✅ <strong>Cloud database included</strong> — your data stays saved permanently.<br>
+      ✅ <strong>Free hosting setup</strong> — I deploy it live and share the link.<br>
+      ✅ <strong>Fast turnaround</strong> — most sites delivered in days, not months.</p>
+    </div>
+
+    <h2 id="pricing">Packages (UGX)</h2>
+    <div id="pricingList">Loading packages...</div>
+
+    <h2>How It Works</h2>
+    <div class="price-card">
+      <p><strong>1. Tell me what you need</strong> — send your business type, WhatsApp number, and example sites you like.<br><br>
+      <strong>2. I build & show you live</strong> — I share a live link you can test on your phone.<br><br>
+      <strong>3. We adjust & launch</strong> — final changes, Admin login handover, and you start getting orders!</p>
+    </div>
+
+    <h2>What Clients Say</h2>
+    <div id="testimonialsList">Loading testimonials...</div>
+
+    <h2 id="contact">Start Your Project</h2>
+    <div class="lead-box">
+      <input id="lName" placeholder="Your Name *">
+      <input id="lPhone" placeholder="Phone / WhatsApp Number *">
+      <input id="lEmail" placeholder="Email (optional)">
+      <select id="lType">
+        <option value="">What kind of website do you need?</option>
+        <option>E-Commerce / Online Shop</option>
+        <option>Car Dealership / Import Portal</option>
+        <option>School / College Portal</option>
+        <option>NGO / Community Website</option>
+        <option>News / Blog Site</option>
+        <option>Restaurant / Salon / Booking Site</option>
+        <option>Business Landing Page</option>
+      </select>
+      <select id="lBudget">
+        <option value="">Estimated Budget (UGX)</option>
+        <option>Under 500,000</option>
+        <option>500,000 – 1,000,000</option>
+        <option>1,000,000 – 2,000,000</option>
+        <option>2,000,000+</option>
+      </select>
+      <textarea id="lMsg" rows="3" placeholder="Describe your business and what you want on the site..."></textarea>
+      <button class="btn-submit" onclick="submitLead()">Send Request</button>
+      <button class="btn-wa2" onclick="sendWA()">💬 Or Chat Directly on WhatsApp</button>
+    </div>
+  </div>
+
+  <footer>
+    <div style="margin-bottom:8px;">
+      <a href="#projects">Portfolio</a> ·
+      <a href="#pricing">Pricing</a> ·
+      <a href="#contact">Contact</a> ·
+      <a href="/admin.html">Admin</a>
+    </div>
+    ZedPower Web Studio · Uganda · WhatsApp: <a href="https://wa.me/256769634226">+256 769 634 226</a><br>
+    Email: <a href="mailto:zedpowerinternet@gmail.com">zedpowerinternet@gmail.com</a>
+  </footer>
+
+  <div class="bottom-nav">
+    <a class="nav-item active" href="/"><span>🏠</span>Home</a>
+    <a class="nav-item" href="#projects"><span>💼</span>Portfolio</a>
+    <a class="nav-item" href="#pricing"><span>💰</span>Pricing</a>
+    <a class="nav-item" href="#contact"><span>📞</span>Hire Me</a>
+  </div>
+
+  <script>
+    const WA = '256769634226';
+
+    async function submitLead() {
+      const name = document.getElementById('lName').value.trim();
+      const phone = document.getElementById('lPhone').value.trim();
+      const email = document.getElementById('lEmail').value.trim();
+      const business_type = document.getElementById('lType').value;
+      const budget = document.getElementById('lBudget').value;
+      const message = document.getElementById('lMsg').value.trim();
+      if (!name || !phone || !message) { alert('Please fill in Name, Phone, and Message'); return; }
+      const res = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, phone, email, business_type, budget, message })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        alert('Request received! I will contact you shortly.');
+        document.getElementById('lName').value = '';
+        document.getElementById('lPhone').value = '';
+        document.getElementById('lEmail').value = '';
+        document.getElementById('lMsg').value = '';
+      } else alert(data.error || 'Failed');
+    }
+
+    function sendWA() {
+      const name = document.getElementById('lName').value.trim();
+      const type = document.getElementById('lType').value || 'a website';
+      const msg = document.getElementById('lMsg').value.trim() || 'I want to discuss building a website.';
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent('Hello, I am ' + (name || 'a business owner') + '. I need ' + type + '. ' + msg)}`, '_blank');
+    }
+
+    async function init() {
+      const [pRes, sRes, prRes, tRes] = await Promise.all([
+        fetch('/api/projects'),
+        fetch('/api/services'),
+        fetch('/api/pricing'),
+        fetch('/api/testimonials')
+      ]);
+      const projects = await pRes.json();
+      const services = await sRes.json();
+      const pricing = await prRes.json();
+      const testimonials = await tRes.json();
+
+      document.getElementById('projectsList').innerHTML = projects.map(p => `
+        <div class="project-card">
+          <img src="${p.image_url}" alt="">
+          <div class="proj-body">
+            <div class="proj-cat">${p.category}</div>
+            <div class="proj-title">${p.title}</div>
+            <div class="proj-desc">${p.description}</div>
+            <div class="proj-tech">Tech: ${p.tech}</div>
+            <div class="proj-btns">
+              <a class="btn-demo" href="${p.demo_url}" target="_blank">View Live Demo →</a>
+              <a class="btn-inquire" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello, I saw your demo ' + p.title + ' and I want a similar website for my business.')}" target="_blank">Want This</a>
+            </div>
+          </div>
+        </div>`).join('');
+
+      document.getElementById('servicesGrid').innerHTML = services.map(s => `
+        <div class="service-card">
+          <div class="icon">${s.icon}</div>
+          <h4>${s.title}</h4>
+          <p>${s.description}</p>
+        </div>`).join('');
+
+      document.getElementById('pricingList').innerHTML = pricing.map(pr => `
+        <div class="price-card">
+          <div class="pkg">${pr.package_name}</div>
+          <div class="amt">${pr.price_ugx}</div>
+          <p>${pr.features}</p>
+        </div>`).join('');
+
+      document.getElementById('testimonialsList').innerHTML = testimonials.map(t => `
+        <div class="test-card">
+          <div class="stars">${'★'.repeat(t.rating || 5)}</div>
+          <div class="quote">"${t.quote}"</div>
+          <div class="author">— ${t.client_name}, ${t.role}</div>
+        </div>`).join('');
+    }
+    init();
+  </script>
+</body>
+</html>
